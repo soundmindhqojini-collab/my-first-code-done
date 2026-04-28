@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Fun Facts Generator</title>
+                <style>
+            >        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -100px;
+            left: -100px;
+            animation: float 20s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -50px;
+            right: -50px;
+            animation: float 25s ease-in-out infinite reverse;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(50px, 50px); }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2), 
+                        0 0 40px rgba(102, 126, 234, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            animation: titleGlow 3s ease-in-out infinite;
+            font-weight: 800;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 20px rgba(102, 126, 234, 0.3); }
+            50% { text-shadow: 0 0 40px rgba(240, 147, 251, 0.5); }
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            animation: fadeInDelay 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInDelay {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fact-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #ff6b9d 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            line-height: 1.6;
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            font-weight: 500;
+        }
+
+        .fact-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .fact-box.empty {
+            background: linear-gradient(135deg, #e0e7ff 0%, #f3e7e9 100%);
+            color: #999;
+            box-shadow: 0 10px 30px rgba(224, 231, 255, 0.2);
+        }
+
+        .fact-box:not(.empty) {
+            animation: boxPulse 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes boxPulse {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) rotate(-2deg);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .button-container {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInDelay 0.8s ease-out 0.4s both;
+        }
+
+        button {
+            position: relative;
+            border: none;
+            padding: 15px 35px;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            flex: 1;
+            min-width: 120px;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+            z-index: 0;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.5);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #ffa751 0%, #ffe259 100%);
+            color: #333;
+            box-shadow: 0 8px 24px rgba(255, 167, 81, 0.3);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 12px 35px rgba(255, 167, 81, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .counter {
+            text-align: center;
+            margin-top: 25px;
+            animation: fadeInDelay 0.8s ease-out 0.6s both;
+        }
+
+        .counter-text {
+            color: #666;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        #counter {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            min-width: 30px;
+            animation: pulse 0.5s ease-out;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px;
+                border-radius: 20px;
+            }
+
+            .fact-box {
+                padding: 20px;
+                min-height: 120px;
+                border-radius: 15px;
+            }
+
+            button {
+                padding: 12px 24px;
+                font-size: 0.95rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 Fun Facts Generator</h1>
+        <p class="subtitle">Click the button to discover amazing facts!</p>
+        
+        <div class="fact-box empty" id="factBox">
+            Click "Get a Fact" to start exploring!
+        </div>
+
+        <div class="button-container">
+            <button onclick="displayRandomFact()">Get a Fact</button>
+            <button class="btn-secondary" onclick="resetFacts()">Reset</button>
+        </div>
+
+        <div class="counter">
+            <span class="counter-text">Facts displayed: <span id="counter">0</span></span>
+        </div>
+    </div>
+
+    <script>
+        const facts = [
+            "🌍 Honey never spoils. Archaeologists have found 3,000-year-old honey in Egyptian tombs that was still edible!",
+            "🐙 Octopuses have three hearts - two pump blood to the gills, and one pumps blood to the rest of the body.",
+            "✨ A group of flamingos is called a 'flamboyance'.",
+            "🧠 Your brain generates enough electricity to power a light bulb.",
+            "🐝 Bees can recognize human faces and can communicate the location of flowers to each other through dance.",
+            "☁️ Clouds weigh about 1.1 million tons on average, yet they float!",
+            "🦁 A lion's roar can be heard from up to 5 miles away.",
+            "🍌 Bananas are berries, but strawberries aren't - technically they're aggregate accessory fruits.",
+            "👅 Your tongue print is unique, just like your fingerprint.",
+            "🦅 Eagles can see fish in the water from over a mile away.",
+            "🌊 The ocean covers 71% of Earth but we've only explored about 5% of it.",
+            "🦑 Squid can change colors in just 0.3 seconds to hide from predators.",
+            "❤️ Your heart beats approximately 100,000 times per day.",
+            "🌙 A day on Venus is longer than its year - it takes Venus longer to rotate than to orbit the sun.",
+            "🦘 Kangaroos can jump up to 30 feet in a single bound.",
+            "🐠 Fish have no tongue.",
+            "🌳 Trees can communicate with each other through underground fungal networks called the 'Wood Wide Web'.",
+            "💎 Diamonds rain on Jupiter and Saturn.",
+            "🦗 Crickets chirp faster when it's warmer - you can estimate the temperature by counting chirps!",
+            "🐢 A turtle's shell is part of its skeleton and has nerves and blood vessels."
+        ];
+
+        let factCount = 0;
+        let displayedFacts = new Set();
+
+        function displayRandomFact() {
+            const factBox = document.getElementById('factBox');
+            
+            if (displayedFacts.size === facts.length) {
+                factBox.classList.add('empty');
+                factBox.textContent = 'You\'ve seen all the facts! Click Reset to start again.';
+                return;
+            }
+
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * facts.length);
+            } while (displayedFacts.has(randomIndex));
+
+            displayedFacts.add(randomIndex);
+            factBox.classList.remove('empty');
+            factBox.textContent = facts[randomIndex];
+            
+            factCount++;
+            document.getElementById('counter').textContent = factCount;
+        }
+
+        function resetFacts() {
+            displayedFacts.clear();
+            factCount = 0;
+            document.getElementById('counter').textContent = '0';
+            const factBox = document.getElementById('factBox');
+            factBox.classList.add('empty');
+            factBox.textContent = 'Click "Get a Fact" to start exploring!';
+        }
+    </script>
+</body>
+</html>
+
